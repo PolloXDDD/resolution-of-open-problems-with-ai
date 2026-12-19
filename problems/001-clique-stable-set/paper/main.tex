@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Clique--stable set separation by ordered cuts and binary trees},pdfauthor={Autonomous research archive, Project 001}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\cs}{\operatorname{cs}}
+\newcommand{\pos}{\rho}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\title{Clique--stable set separation by ordered cuts\\and binary trees}
+\author{Autonomous research archive\\\small Project 001, AI-generated research manuscript}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the polynomial clique--stable set separation problem for perfect
+graphs. Suppose an order on $n$ vertices has no induced four-vertex path
+whose endpoints both precede both internal vertices. We construct at most
+$1+n+\binom n2$ cuts. For an input pair that crosses the order, two
+vertices determine the cut, including its change of rule. This applies in
+particular to perfectly orderable graphs. The $3$ by $3$ rook graph is
+perfect and admits no such order. We also give a sufficient condition on
+a binary tree of $m$ nodes that yields at most $m(2n+2)^3$ cuts. It permits
+the choice of direction at a tree edge to depend on the input pair.
+We formalize the results in Lean 4. The question for arbitrary perfect
+graphs remains open in this work.
+\end{abstract}
+
+\section{Introduction and problem statement}
+In the clique versus independent set problem a graph $G$ is public.
+Alice holds a clique $K$ and Bob holds a stable set $S$. To certify
+disjointness, a prover may name a set $A$ from a public list. Alice
+checks $K\subseteq A$ and Bob checks $S\cap A=\varnothing$.
+The question considered here concerns the size of such a list.
+It arises in Yannakakis's work on linear formulations \cite{Y91}.
+The restriction to perfect graphs is essential to the question
+\cite{G15,LT16,BLMP18,P26}.
+
+\begin{definition}
+All graphs are finite, simple and undirected. A cut is specified by its
+first side $A\subseteq V(G)$. A CS-separator is a family of cuts containing,
+for each disjoint clique $K$ and stable set $S$, some $A$ with
+$K\subseteq A\subseteq V(G)\setminus S$. Both inputs may be empty.
+Write $\cs(G)$ for the minimum family size. A graph is perfect when
+every induced subgraph has chromatic number equal to its clique number.
+\end{definition}
+
+\begin{problem}\label{prob}
+Do there exist $C,d\in\mathbb N$ such that every perfect graph $G$ on
+$n$ vertices satisfies $\cs(G)\le C(n+1)^d$?
+\end{problem}
+The shift includes the empty graph. The constants are uniform over all
+graphs and orders. In the formal definition of perfection we request,
+on each vertex subset, a clique and a proper coloring using at most its
+size in colors. A proper coloring already assigns different colors to
+all vertices of a clique. This expresses the usual equality without
+selecting an optimal coloring algorithm.
+
+\paragraph{Related work.}
+Bousquet, Lagoutte and Thomassé \cite[Section 3.2]{BLT14} use intersections
+of closed neighborhoods and unions of open neighborhoods for classes
+excluding a fixed split graph. Lagoutte and Trunck \cite[Theorem 4.3]{LT16}
+give a quadratic bound for perfect graphs without balanced skew-partitions.
+Bousquet et al.\ \cite[Section 3]{BLMP18} develop decomposition methods
+and a sufficient ordering condition based on later degrees. Chudnovsky and
+Seymour \cite{CS21} prove additional results by induced subgraph exclusion.
+For unrestricted graphs, Göös \cite{G15} disproved polynomial separation.
+Pabbaraju \cite[Corollary 1.1]{P26} reports an optimal general communication
+lower bound. These general lower bounds do not supply a perfect-graph
+counterexample. Our arguments use the familiar neighborhood cuts. The
+specific constructions investigated here recover a boundary from two
+vertices and combine three local cuts at a single tree node. We make no
+claim of priority or of an improvement over every overlapping graph class.
+
+\section{The ordered construction}
+Write $a b c d$ for an induced path in that order. Its only edges are
+$ab,bc,cd$. Let $\pos$ assign distinct ranks from $0$ through $n-1$ to
+the vertices. Our hypothesis is that no such path satisfies
+\begin{equation}\label{block}
+ \max\{\pos(a),\pos(d)\}<\min\{\pos(b),\pos(c)\}.
+\end{equation}
+Thus the path is allowed if the two ranges of ranks overlap. In a perfect
+order in the sense of Chvátal \cite{Ch84}, an induced path may not have
+both $\pos(a)<\pos(b)$ and $\pos(d)<\pos(c)$. Such an order automatically
+excludes \eqref{block}.
+
+\begin{lemma}\label{miss}
+Let $W$ be stable and $U$ a nonempty clique. Suppose there is no induced
+path $a b c d$ with $a,d\in W$ and $b,c\in U$. If every vertex in $W$
+misses a vertex in $U$, some vertex of $U$ misses all of $W$.
+\end{lemma}
+\begin{proof}
+Induct on $|W|$. For the empty set choose any vertex of $U$. Remove
+$a$ from $W$ and choose $b\in U$ missing all remaining vertices by
+induction. If $ab$ is absent we are done. Otherwise choose $c\in U$
+missed by $a$. Now $b\ne c$, so $bc$ is an edge. If some remaining
+$d$ sees $c$, then $a b c d$ is the forbidden path. Thus $c$ works.
+\end{proof}
+
+\begin{theorem}\label{ordered}
+Under the exclusion of \eqref{block},
+$\cs(G)\le n+1+\binom n2$. In particular this holds for every
+perfectly orderable graph.
+\end{theorem}
+\begin{proof}
+Write $I_j=\{x:\pos(x)<j\}$ for $0\le j\le n$. Take all $I_j$ and one
+cut for each pair $a,b$ with $\pos(a)<\pos(b)$. Let $N(a)$ be the
+open neighborhood and $N[b]=N(b)\cup\{b\}$. Put
+\begin{equation}\label{code}
+ q=\begin{cases}\pos(a)&ab\in E(G),\\
+                 \pos(b)+1&ab\notin E(G),\end{cases}
+ \qquad
+ A_{ab}=(I_q\cap N[b])\cup (N(a)\setminus I_q).
+\end{equation}
+The number of pairs is at most $\binom n2$, since reversing the pairs
+gives a disjoint family of the same size among the $n(n-1)$ ordered
+distinct pairs.
+
+Fix disjoint $K,S$. If no $u\in S$ precedes any $v\in K$, use the
+initial segment ending just before the first member of $S$, or $I_n$
+if $S$ is empty. Otherwise fix one such inversion $u,v$. Choose the
+least nonnegative integer $t$ for which
+\begin{equation}\label{critical}
+ \exists a\in S\quad \pos(a)\le t\quad\text{and}\quad
+ \forall x\in K,\quad \pos(x)>t\ \Longrightarrow\ ax\in E(G).
+\end{equation}
+The value $n$ works. Fix a witness $a$ at the minimum.
+The set $U=\{b\in K:\pos(b)\ge t\}$ is nonempty. Indeed, if empty,
+then $\pos(u)<\pos(v)<t$, and $u$ would witness \eqref{critical}
+at $t-1$. Every member of $W=S\cap I_t$ misses some vertex of $U$,
+again by minimality at $t-1$ whenever $W$ is nonempty. The ordering
+excludes the path in Lemma~\ref{miss}. Choose $b\in U$ missing $W$.
+
+We have $\pos(a)\le t\le\pos(b)$, with $\pos(a)<\pos(b)$ by
+disjointness. If $ab$ is an edge, then $a\notin W$ and $\pos(a)=t$.
+If $ab$ is absent, then \eqref{critical} gives $\pos(b)=t$.
+Consequently all members of $S$ in $I_q$ belong to $W$, even when
+$q=t+1$, since then $b\in K$ has rank $t$. They miss $b$, whereas
+all members of $K$ in $I_q$ belong to $N[b]$. Outside $I_q$, every
+member of $K$ has rank strictly larger than $t$, including when
+$q=t$, since then $a\in S$ has rank $t$. These members see $a$.
+No member of $S$ sees $a$. Thus \eqref{code} separates $K,S$.
+\end{proof}
+
+\section{A perfect obstruction to the ordering hypothesis}
+\begin{lemma}\label{gap}
+If $G$ is noncomplete and admits an order excluding \eqref{block},
+there is an ordered nonedge $(a,d)$ for which the possible second
+vertices $b$ of induced paths $a b c d$ form a clique.
+\end{lemma}
+\begin{proof}
+Choose the first vertex $d$ for which the prefix through $d$ fails to
+be a clique. Some earlier $a$ misses $d$. All vertices strictly before
+$d$ form a clique. On any induced path $a b c d$, the vertex $c$ misses
+$a$ and hence follows $d$. If $b$ also followed $d$, the path would
+satisfy \eqref{block}. Thus all possible $b$ precede $d$.
+\end{proof}
+
+\begin{theorem}\label{rook}
+The graph on $\{0,1,2\}^2$ joining distinct cells in the same row or
+column is perfect and has no order excluding \eqref{block}.
+\end{theorem}
+\begin{proof}
+For the ordering claim, take any ordered nonedge
+$a=(i,j)$, $d=(k,l)$. Write $p$ for the unused row and $q$ for the
+unused column. Two induced paths from $a$ to $d$ have internal pairs
+\[
+ ((p,j),(p,l))\qquad\text{and}\qquad ((i,q),(k,q)).
+\]
+Their second vertices differ in both coordinates, contradicting the
+conclusion of Lemma~\ref{gap}.
+
+For perfection we give the finite certificate used in Lean. Label
+$(i,j)$ by $3i+j$. If a vertex set contains a row or column, it has a
+three-clique, and $(i+j)\bmod 3$ is a proper coloring. Every remaining
+set avoids some $D$ in the following table. For the corresponding $B$,
+the indicator of $B$ properly colors the complement of $D$ in the
+vertex set. Strings denote sets of digits.
+\begin{center}
+\begin{tabular}{cc@{\qquad}cc@{\qquad}cc}
+\hline
+$D$&$B$&$D$&$B$&$D$&$B$\\ \hline
+2567&04&0456&18&237&048\\
+2348&07&0378&15&156&048\\
+1468&05&0247&38&138&057\\
+1357&08&0158&37&057&138\\
+1236&48&246&057&048&156\\
+\hline
+\end{tabular}
+\end{center}
+In detail, the covering test takes the disjunction of the six full-line
+conditions and the fifteen conditions that all digits of $D$ are absent.
+It is checked on the nine Boolean membership variables by kernel
+reduction. For each entry the coloring test compares the two indicators
+on every edge outside $D$. If the set contains an edge, its endpoints
+supply the matching clique of size two. An edgeless nonempty set uses
+one vertex and one color. The empty set uses neither.
+\end{proof}
+This rules out applying Theorem~\ref{ordered} to every perfect graph by
+choosing an order. The example says nothing adverse about the existence
+of small separators for the graph itself.
+
+\section{Composition along a binary tree}
+A tree can use different choices on different sides of a partition.
+We state the exact bound using the number of nodes. The formulation
+allows repeated leaf labels and requires no balance.
+
+\begin{definition}
+Let $T$ be a rooted full binary tree with leaves labelled by vertices,
+every vertex occurring at least once. A node has region $X$ consisting
+of its descendant leaf labels, including its own label at a leaf.
+For a disjoint pair $K,S$, call the direction from $X$ to its complement
+\emph{clean} if there is no induced path $a b c d$ with
+$a,d\in S\cap X$ and $b,c\in K\setminus X$.
+\end{definition}
+
+\begin{theorem}\label{tree}
+Suppose that for every disjoint clique and stable set pair and every
+node, at least one of the two directions of its region cut is clean.
+If $T$ has $m$ nodes, then
+\begin{equation}
+ \cs(G)\le m(2n+2)^3.
+\end{equation}
+The clean direction may depend on both the node and the pair.
+\end{theorem}
+\begin{proof}
+Use the fixed family
+$\mathcal D=\{\varnothing,V\}\cup\{N(v),N[v]:v\in V\}$.
+For a fixed input $K,S$ say that $X$ is ready if a member of $\mathcal D$
+contains $K\cap X$ and misses $S\cap X$. We first prove that $X$ or
+its complement is ready. By switching sides if necessary, assume that
+the direction from $X$ is clean. Write $U=K\setminus X$, $W=S\cap X$.
+If $U$ is empty, the empty cut works on the complement. If some
+$a\in W$ sees all of $U$, the open neighborhood $N(a)$ works on the
+complement since $S$ is stable. Otherwise Lemma~\ref{miss} gives
+$b\in U$ missing $W$. Now $N[b]$ works on $X$, since $K$ is a clique.
+
+For each internal node with child regions $X,Y$, list all cuts
+\begin{equation}\label{mix}
+ (X\cap A)\ \cup\ ((Y\setminus X)\cap B)\
+ \cup\ (C\setminus(X\cup Y)),\qquad A,B,C\in\mathcal D .
+\end{equation}
+At a leaf $v$ use $X=Y=\{v\}$. The full list has at most
+$m|\mathcal D|^3$ members. The first region takes precedence on overlaps.
+
+Start at the root, whose outside is empty and ready. At a node with
+ready outside, if a child is not ready, descend into that child. Its
+outside is ready by the first paragraph. If both children are ready,
+their two witnesses and the outside witness give \eqref{mix}.
+At a leaf, disjointness makes the singleton ready using a constant cut,
+so the same construction works. Descent terminates in the finite tree.
+Finally $|\mathcal D|\le 2n+2$.
+\end{proof}
+A recursive product of child separator sizes could grow with the depth.
+Here only one node contributes the three witnesses for a given input.
+The proof of the composition step works for any finite local family
+containing both constant cuts.
+
+\section{Formal verification in Lean 4}
+The development uses Lean 4.19.0 and Mathlib v4.19.0. The file
+\lean{Separator/Model.lean} represents vertices by \lean{Fin n},
+adjacency by a symmetric irreflexive relation, inputs by finite sets,
+and cuts by sets of vertices. Distinct vertices of a stable set are
+nonadjacent, with the diagonal supplied by irreflexivity. The six
+edge and nonedge tests for a path force four distinct vertices.
+Ranks are bounded and injective. The predicate \lean{CS.PerfectCS}
+states Problem~\ref{prob}. It is neither a hypothesis nor a conclusion
+of any result below.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\hline
+Mathematical step & Lean declarations in namespace \lean{CS} \\ \hline
+Lemma~\ref{miss} and its ordered use & \lean{commonCore}, \lean{commonMiss}\\
+Critical rank and decoding & \lean{crossing}, \lean{pairCut}, \lean{boundary}\\
+Counting and coverage & \lean{pairs_card}, \lean{family_card}, \lean{family_works}\\
+Theorem~\ref{ordered} & \lean{ordered_bound}, \lean{perfectly_orderable_bound}\\
+Lemma~\ref{gap} and Theorem~\ref{rook} & \lean{firstGap}, \lean{Rook.no_order}, \lean{Rook.perfect}\\
+Local alternatives & \lean{one_side}, \lean{library_size}\\
+Tree construction & \lean{combine}, \lean{assemble}, \lean{catalog_size}\\
+Theorem~\ref{tree} & \lean{tree_bound}\\ \hline
+\end{tabular}
+\end{center}
+The ordered bound uses natural-number division $(n^2-n)/2$.
+The second theorem on cuts has an explicit tree and the direction
+hypothesis \lean{NoOpposite}. No existence theorem for such trees on all
+perfect graphs is assumed. The generated rook certificates use
+\lean{decide +kernel}. A dependency audit of all 24 named theorems
+reports only subsets of \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. The build command, audit transcript and generation
+script accompany the manuscript.
+
+\section{Computational experiments}
+A separate Python program enumerates labelled simple graphs in the
+identity order. It tests the induced paths directly. Bit masks then
+record which cuts contain each clique and avoid each stable set.
+Table~\ref{data} counts input pairs only on orders passing the hypothesis.
+No such pair was missed. The last column counts orders failing the
+hypothesis for which the displayed family actually misses a pair.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\hline
+$n$ & Graphs & Passing orders & Pairs checked & Failing families\\ \hline
+0&1&1&1&0\\
+1&1&1&3&0\\
+2&2&2&16&0\\
+3&8&8&154&0\\
+4&64&62&2,642&2\\
+5&1,024&888&78,390&136\\
+6&32,768&22,372&3,881,106&10,376\\ \hline
+\end{tabular}
+\caption{Exhaustive tests of the ordered construction.}\label{data}
+\end{table}
+A separate enumeration of all $362{,}880$ rankings of the rook graph
+found none passing. These observations test implementations. The
+mathematical results rely on the proofs above.
+
+\section{Discussion and conclusion}
+The change of rule in \eqref{code} costs no separate index. The local
+condition behind it also permits a composition argument on trees.
+The obstruction in Theorem~\ref{rook} separates the order hypothesis from
+perfection. A remaining task is to control opposite crossings in perfect
+graphs, possibly by enlarging the local family and bounding its size
+together with the size of a suitable tree. We have no such general bound.
+We do not resolve Problem~\ref{prob}, establish optimality of the cut
+counts, or supply a recognition algorithm for the structural hypotheses.
+
+\paragraph{Research disclosure.}
+OpenAI Codex selected the problem, searched the literature, developed the
+arguments and wrote the Lean proofs, experiments and manuscript in an
+AI-directed session. The source comparison was limited to accessible
+records. Neither external peer review nor independent confirmation of
+novelty has taken place.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

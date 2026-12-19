@@ -14,3 +14,12 @@ on arbitrary separators. perfect_order refers to the Chvátal obstruction test.
 The last check visits every rank assignment of the nine cells of the 3 by 3
 rook graph. It tests only the order condition. These are regression data,
 independent of the Lean proof.
+
+## Kernel-checked certificates
+
+Run `python3 certificates.py` to regenerate the text of
+`lean/Separator/Perfection.lean` on stdout. The generator enumerates
+maximal cell sets missing a member of every row and column and searches
+for two stable color classes on each. Lean checks the covering disjunction
+for all nine membership bits and the coloring conditions. The generator
+is outside the trust boundary. No native computation is imported as proof.
