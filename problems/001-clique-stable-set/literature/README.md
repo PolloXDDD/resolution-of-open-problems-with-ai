@@ -56,3 +56,16 @@ coverage varies. No resolution for all perfect graphs or exact match to the
 two constructions was found. This is a bounded search, not a priority
 certificate. Check non-indexed proceedings, theses and recent preprints
 before making any priority claim. No outside referee has reviewed this work.
+
+## Related width methods
+
+[Belmonte and Vatshelle (2013)](https://doi.org/10.1016/j.tcs.2013.01.011)
+is a relevant comparison for neighborhood compression using induced
+matchings. The argument from a minimal hitting set to private neighbors
+is elementary and is not claimed as new. In Section 3 of this paper
+the matching test applies only to cross nonedges between an early stable
+set and a late clique. The extra step encodes the stable witness and all
+late clique witnesses as an unordered subset, recovering the left region
+without sending a rank. Search terms included “mim-width” with “clique
+versus independent set” and “clique-stable set” in OpenAlex. Priority
+remains unconfirmed.

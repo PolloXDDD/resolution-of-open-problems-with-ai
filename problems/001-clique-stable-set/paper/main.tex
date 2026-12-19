@@ -24,7 +24,9 @@ graphs. Suppose an order on $n$ vertices has no induced four-vertex path
 whose endpoints both precede both internal vertices. We construct at most
 $1+n+\binom n2$ cuts. For an input pair that crosses the order, two
 vertices determine the cut, including its change of rule. This applies in
-particular to perfectly orderable graphs. The $3$ by $3$ rook graph is
+particular to perfectly orderable graphs. If induced matchings of nonedges from
+an early stable set to a late clique have size at most $d$, we obtain
+$\sum_{j=0}^{d+1}\binom nj$ cuts. The $3$ by $3$ rook graph is
 perfect and admits no such order. We also give a sufficient condition on
 a binary tree of $m$ nodes that yields at most $m(2n+2)^3$ cuts. It permits
 the choice of direction at a tree edge to depend on the input pair.
@@ -74,6 +76,9 @@ For unrestricted graphs, Göös \cite{G15} disproved polynomial separation.
 Pabbaraju \cite[Corollary 1.1]{P26} reports an optimal general communication
 lower bound. These general lower bounds do not supply a perfect-graph
 counterexample. Our arguments use the familiar neighborhood cuts. The
+small-set argument is also related to neighborhood compression by
+induced matching bounds in work on graph width \cite{BV13}. Our test
+is limited to an early stable set and a late clique. The
 specific constructions investigated here recover a boundary from two
 vertices and combine three local cuts at a single tree node. We make no
 claim of priority or of an improvement over every overlapping graph class.
@@ -146,6 +151,83 @@ all members of $K$ in $I_q$ belong to $N[b]$. Outside $I_q$, every
 member of $K$ has rank strictly larger than $t$, including when
 $q=t$, since then $a\in S$ has rank $t$. These members see $a$.
 No member of $S$ sees $a$. Thus \eqref{code} separates $K,S$.
+\end{proof}
+
+\section{Encoding the cut by a small subset}
+\label{widthsection}
+We now allow more than one late clique vertex to witness nonadjacency.
+There is no need for a separate field to specify which vertex of the
+code belongs to the stable set.
+
+\begin{definition}
+An order has \emph{width at most $d$} in this section if the following
+condition holds for every integer $t\ge 0$. Let $W\subseteq I_t$ be
+stable and let $B\subseteq V\setminus I_t$ be a clique, where $I_t$
+denotes the vertices of rank less than $t$. If
+\begin{equation}\label{private}
+ \forall b\in B\quad \exists x\in W\quad
+ xb\notin E(G)\quad\text{and}\quad B\setminus\{b\}\subseteq N(x),
+\end{equation}
+then $|B|\le d$. This is a directional restriction on induced matchings
+in the bipartite graph of cross nonedges. The two sides are required
+to be stable and complete, respectively, in $G$.
+\end{definition}
+
+\begin{lemma}\label{equiv}
+Width at most one is equivalent to the exclusion of \eqref{block}.
+\end{lemma}
+\begin{proof}
+For two distinct $b,c\in B$ in \eqref{private}, let $d'$ miss $b$ and
+$a$ miss $c$ as prescribed. Then $a b c d'$ is an induced path with
+both endpoints early. Conversely, a path in \eqref{block} gives such
+a two-element $B$ by cutting at the earlier internal rank.
+\end{proof}
+
+\begin{theorem}\label{width}
+An order of width at most $d$ gives
+\begin{equation}\label{volume}
+ \cs(G)\le \sum_{j=0}^{d+1}\binom nj\le (n+1)^{d+1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+List all sets $C$ of at most $d+1$ vertices. Decode $\varnothing$ as
+$V$. For nonempty $C$ let $a$ be its first vertex and $B=C\setminus\{a\}$.
+Define the left region $L$ and the cut by
+\begin{align}
+ L&=I_{\pos(a)}\cup
+ \bigcup_{\substack{b\in B\\ab\notin E(G)}}I_{\pos(b)+1},\label{left}\\
+ A_C&=\left(L\cap\bigcap_{b\in B}N[b]\right)\cup (N(a)\setminus L).
+ \label{many}
+\end{align}
+An empty intersection denotes $V$. For $S=\varnothing$ the empty code
+works. Otherwise take the smallest $t$ in \eqref{critical} with
+witness $a$, even if there is no inversion. As before, every
+$x\in W=S\cap I_t$ misses a member of $U=K\setminus I_t$.
+Indeed, $x$ would otherwise witness \eqref{critical} at $t-1$.
+If $t=0$, then $W$ is empty.
+
+Choose a smallest $B\subseteq U$ retaining this property for all $x\in W$.
+Deleting any $b\in B$ leaves some $x\in W$ with no remaining nonneighbor.
+This is exactly \eqref{private}, hence $|B|\le d$. The set can be empty.
+Every $b\in B$ follows $a$ because their ranks lie on opposite sides of
+$t$ or at $t$, and they are distinct. Thus $C=\{a\}\cup B$ recovers
+$a$ as its first member.
+
+To verify \eqref{many}, all clique vertices in $L$ lie in every $N[b]$.
+If a clique vertex $x$ outside $L$ had rank at most $t$, its rank would
+exceed $\pos(a)$, so $a\in W$. Some $b\in B$ would miss $a$ and have
+rank at least $t$, putting $x$ back in $L$. Hence outside $L$ every
+clique vertex sees $a$. A stable vertex in $L$ has rank below $t$.
+Indeed each $b$ used in the union in \eqref{left} must have rank $t$
+by \eqref{critical}, and no stable vertex equals this $b$. Thus the
+stable vertex belongs to $W$ and misses some $b\in B$. Outside $L$,
+stability excludes membership in $N(a)$.
+
+Finally, the number $v_k$ of subsets of size at most $k$ starts at
+$v_0=1$ and increases by $\binom n{k+1}$ at the next step. Every
+nonempty set of size at most $k+1$ can be formed by adding one vertex
+to a set of size at most $k$. Thus $v_{k+1}\le 1+n v_k$ and induction
+gives $v_k\le(n+1)^k$. This proves \eqref{volume}.
 \end{proof}
 
 \section{A perfect obstruction to the ordering hypothesis}
@@ -282,6 +364,8 @@ Lemma~\ref{miss} and its ordered use & \lean{commonCore}, \lean{commonMiss}\\
 Critical rank and decoding & \lean{crossing}, \lean{pairCut}, \lean{boundary}\\
 Counting and coverage & \lean{pairs_card}, \lean{family_card}, \lean{family_works}\\
 Theorem~\ref{ordered} & \lean{ordered_bound}, \lean{perfectly_orderable_bound}\\
+Lemma~\ref{equiv} and Theorem~\ref{width} & \lean{width_one_iff}, \lean{small_code}, \lean{width_bound}\\
+Subset counts & \lean{codes_card}, \lean{volume_le}\\
 Lemma~\ref{gap} and Theorem~\ref{rook} & \lean{firstGap}, \lean{Rook.no_order}, \lean{Rook.perfect}\\
 Local alternatives & \lean{one_side}, \lean{library_size}\\
 Tree construction & \lean{combine}, \lean{assemble}, \lean{catalog_size}\\
@@ -289,10 +373,11 @@ Theorem~\ref{tree} & \lean{tree_bound}\\ \hline
 \end{tabular}
 \end{center}
 The ordered bound uses natural-number division $(n^2-n)/2$.
-The second theorem on cuts has an explicit tree and the direction
+The function \lean{volume} implements the partial binomial sum by
+recursion. The theorem \lean{tree_bound} has an explicit tree and the direction
 hypothesis \lean{NoOpposite}. No existence theorem for such trees on all
 perfect graphs is assumed. The generated rook certificates use
-\lean{decide +kernel}. A dependency audit of all 24 named theorems
+\lean{decide +kernel}. A dependency audit of all 32 named theorems
 reports only subsets of \lean{propext}, \lean{Classical.choice} and
 \lean{Quot.sound}. The build command, audit transcript and generation
 script accompany the manuscript.
@@ -321,7 +406,13 @@ $n$ & Graphs & Passing orders & Pairs checked & Failing families\\ \hline
 \caption{Exhaustive tests of the ordered construction.}\label{data}
 \end{table}
 A separate enumeration of all $362{,}880$ rankings of the rook graph
-found none passing. These observations test implementations. The
+found none passing. For Theorem~\ref{width}, a second implementation
+uses explicit sets and adjacency matrices. For $d=2$ it tested all
+orders in Table~\ref{data} by looking for three private nonneighbors
+of a clique triple. On six vertices, $32{,}762$ orders passed and all
+$5{,}568{,}762$ corresponding pairs were covered. Each of the six
+remaining orders had an uncovered pair for this particular decoder.
+These observations test implementations. The
 mathematical results rely on the proofs above.
 
 \section{Discussion and conclusion}

@@ -38,3 +38,27 @@
   of tree nodes before asserting a polynomial result.
 * Search for earlier versions of the ordered bound under terminology from
   greedy coloring, rectangle covers, split subgraphs and extended formulations.
+
+## Extension by private neighbors
+
+Minimize a set of late clique vertices such that every early stable vertex
+misses one. Each surviving vertex has a private non-neighbor. This converts
+an ordered induced matching bound into a size bound. The stable witness
+precedes every surviving clique witness, so an unordered subset suffices.
+When the set is empty the decoder gives an initial segment. If an extra
+prefix is needed it comes from a late witness missed by the stable vertex.
+This proves the sum of binomial coefficients in Section 3.
+
+A failed converse idea was to take a split graph with all stable vertices
+first and the cross nonedges forming a matching. A putative lower bound
+counted only codes with the first vertex in the stable set and the rest
+in the clique. The public family permits arbitrary subsets. Thus the
+counting argument does not establish necessity, even for this decoder.
+The experimental failures outside width two should not be extrapolated.
+
+## Questions for the next checkpoint
+
+Can the width test be replaced by a small collection of orders that cover
+different input pairs? Can a tree of cuts use the subset witnesses on
+both sides while retaining the single-node composition bound? Track which
+sets are stable or complete at the step where a witness is selected.
