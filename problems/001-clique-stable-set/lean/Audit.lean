@@ -31,3 +31,6 @@ import Separator
 #print axioms CS.width_bound
 #print axioms CS.volume_le
 #print axioms CS.width_one_iff
+#print axioms CS.pool_size
+#print axioms CS.local_width
+#print axioms CS.tree_width_bound

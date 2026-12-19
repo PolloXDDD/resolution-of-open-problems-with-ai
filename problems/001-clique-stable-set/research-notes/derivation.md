@@ -62,3 +62,21 @@ Can the width test be replaced by a small collection of orders that cover
 different input pairs? Can a tree of cuts use the subset witnesses on
 both sides while retaining the single-node composition bound? Track which
 sets are stable or complete at the step where a witness is selected.
+
+## Combining the two arguments
+
+Theorem 5.3 answers the second question above. Fix the input and an
+oriented node cut X. Take the stable vertices inside X and the clique
+vertices outside. If any of the former sees all of the latter, its open
+neighborhood is correct outside X. Otherwise delete redundant clique
+vertices until each remaining vertex has a private miss. The new bound
+on their number controls the size of a closed-neighborhood intersection
+that works inside X. The local library includes both constant cuts, so
+the previous descent proof needs no change. No common orientation for
+different inputs is required.
+
+The unresolved question for this approach is whether one can choose a
+covering tree with polynomially many nodes and fixed d for every nonempty
+perfect graph. To obstruct a candidate tree one needs a node and a
+single pair of inputs that produce large matchings in both directions.
+Two different pairs forcing opposite orientations do not suffice.

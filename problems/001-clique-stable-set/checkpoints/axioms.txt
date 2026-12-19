@@ -30,3 +30,6 @@
 'CS.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CS.volume_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CS.width_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.pool_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.local_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.tree_width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
