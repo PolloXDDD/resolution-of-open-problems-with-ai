@@ -1,0 +1,25 @@
+import Separator
+#print axioms CS.perfectOrder_blockFree
+#print axioms CS.commonCore
+#print axioms CS.commonMiss
+#print axioms CS.crossing
+#print axioms CS.pairs_card
+#print axioms CS.family_card
+#print axioms CS.family_works
+#print axioms CS.ordered_bound
+#print axioms CS.perfectly_orderable_bound
+#print axioms CS.triples_size
+#print axioms CS.combine
+#print axioms CS.catalog_size
+#print axioms CS.assemble
+#print axioms CS.library_size
+#print axioms CS.one_side
+#print axioms CS.tree_bound
+#print axioms CS.firstGap
+#print axioms CS.Rook.elbows
+#print axioms CS.Rook.no_order
+#print axioms CS.Rook.latin_ok
+#print axioms CS.Rook.three
+#print axioms CS.Rook.two
+#print axioms CS.Rook.cover
+#print axioms CS.Rook.perfect

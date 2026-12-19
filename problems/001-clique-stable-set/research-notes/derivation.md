@@ -1,0 +1,40 @@
+# Derivation and abandoned routes
+
+1. The unrestricted CS question fails. A lower bound in that setting does
+   not produce a perfect graph. Focus on perfect graphs and state sufficient
+   hypotheses independently so that all dependence is visible.
+2. Combining separators for two induced subgraphs by taking every union
+   gives a product of sizes. When iterated this loses the desired polynomial
+   bound. An arbitrary clique and stable set can both straddle a partition.
+   The useful local question is whether one side can be settled using the
+   opposite side alone.
+3. For earlier stable vertices versus later clique vertices, an induced
+   two-by-two matching is exactly a path with both ends early. Without it,
+   a shared non-neighbor is available unless a single early vertex sees
+   all late clique vertices. This gives an order sweep. Sending an arbitrary
+   change position along with two witnesses would waste one index.
+4. Minimize the rank at which some stable vertex already encountered sees
+   the strictly later clique. Keep a clique vertex at or beyond that rank
+   missing every strictly earlier stable vertex. The edge between the two
+   witnesses recovers which one sits at the change. A strict inversion is
+   necessary to demand two witnesses. Otherwise one initial segment suffices.
+5. The rook graph defeats every order. The first non-clique prefix produces
+   an ordered nonedge whose possible second vertices along induced paths
+   must be pairwise adjacent. Two paths around the grid violate that.
+   This obstruction concerns the order method alone.
+6. A binary tree avoids committing to one direction at each cut. For a
+   fixed pair, descend into a child with no local separator. The complementary
+   side must have one. Stop when both children can be handled locally.
+   Three local cuts at this node suffice even on an unbalanced tree.
+   The tree theorem leaves existence of a suitable small tree open.
+
+## Restart points
+
+* Test for unavoidable opposite paths on perfect graphs with large cliques
+  and stable sets. Opposite crossings must use the same input pair.
+* Replace the one-vertex neighborhood family by several witnesses per side.
+  The composition proof accepts arbitrary finite local families containing
+  the two constant cuts. Bound both the size of the family and the number
+  of tree nodes before asserting a polynomial result.
+* Search for earlier versions of the ordered bound under terminology from
+  greedy coloring, rectangle covers, split subgraphs and extended formulations.
