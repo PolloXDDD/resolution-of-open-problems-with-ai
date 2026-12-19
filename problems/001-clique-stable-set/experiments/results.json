@@ -1,0 +1,72 @@
+{
+  "ordered_graphs": [
+    {
+      "block_free": 1,
+      "labelled": 1,
+      "max_distinct_cuts": 1,
+      "n": 0,
+      "outside_failures": 0,
+      "perfect_order": 1,
+      "tested_pairs": 1
+    },
+    {
+      "block_free": 1,
+      "labelled": 1,
+      "max_distinct_cuts": 2,
+      "n": 1,
+      "outside_failures": 0,
+      "perfect_order": 1,
+      "tested_pairs": 3
+    },
+    {
+      "block_free": 2,
+      "labelled": 2,
+      "max_distinct_cuts": 4,
+      "n": 2,
+      "outside_failures": 0,
+      "perfect_order": 2,
+      "tested_pairs": 16
+    },
+    {
+      "block_free": 8,
+      "labelled": 8,
+      "max_distinct_cuts": 7,
+      "n": 3,
+      "outside_failures": 0,
+      "perfect_order": 8,
+      "tested_pairs": 154
+    },
+    {
+      "block_free": 62,
+      "labelled": 64,
+      "max_distinct_cuts": 11,
+      "n": 4,
+      "outside_failures": 2,
+      "perfect_order": 61,
+      "tested_pairs": 2642
+    },
+    {
+      "block_free": 888,
+      "labelled": 1024,
+      "max_distinct_cuts": 16,
+      "n": 5,
+      "outside_failures": 136,
+      "perfect_order": 830,
+      "tested_pairs": 78390
+    },
+    {
+      "block_free": 22372,
+      "labelled": 32768,
+      "max_distinct_cuts": 22,
+      "n": 6,
+      "outside_failures": 10376,
+      "perfect_order": 18923,
+      "tested_pairs": 3881106
+    }
+  ],
+  "rook": {
+    "block_free": 0,
+    "rankings_checked": 362880,
+    "vertices": 9
+  }
+}
