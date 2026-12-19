@@ -9,8 +9,8 @@ status is tracked in the [problem registry](PROBLEMS.md).
 
 **001 is open.** The [first project](problems/001-clique-stable-set)
 studies polynomial clique–stable set separation for perfect graphs. It
-proves three sufficient bounds and a limitation of the order method.
-Read the [seven-page paper](problems/001-clique-stable-set/paper/main.pdf)
+proves four sufficient bounds and a limitation of the order method.
+Read the [eight-page paper](problems/001-clique-stable-set/paper/main.pdf)
 or start with the [proof map](problems/001-clique-stable-set/checkpoints/review.md).
 
 ## Rebuild

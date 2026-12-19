@@ -35,6 +35,7 @@ no independent external review.
 | Lemma 4.1 | [Obstruction](../lean/Separator/Obstruction.lean), firstGap | The first prefix with a nonedge enforces the clique of possible second vertices. |
 | Theorem 4.2 | Obstruction file, Rook.elbows and Rook.no_order, [Perfection](../lean/Separator/Perfection.lean), Rook.perfect | The proof excludes every ranking. It does not depend on the Python enumeration. The certificate checks the same labelled graph, all nine membership bits and every proposed coloring and clique. |
 | Theorem 5.2 | [Tree](../lean/Separator/Tree.lean), one_side, combine, assemble, library_size, catalog_size and tree_bound | The same disjoint input pair is used in both directions. Region overlap uses left precedence. A leaf is a singleton. The root covers all vertices. The bound charges all nodes. No height or balance premise is implicit. |
+| Theorem 5.3 | [TreeWidth](../lean/Separator/TreeWidth.lean), pool_size, local_width and tree_width_bound | One orientation can be chosen for each pair at each node, before quantifying over all candidate subsets B. The local library is independent of these choices. The empty intersection gives the full cut. No order or unproved graph structure theorem enters the proof. |
 
 Lean declarations are in namespace CS, with the grid-specific declarations
 under CS.Rook. The file names in this table identify modules, not additional

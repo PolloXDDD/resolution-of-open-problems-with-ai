@@ -20,3 +20,16 @@
 * The main problem remains open. The [checkpoint](problems/001-clique-stable-set/checkpoints/2026-12-19.md)
   records the verified revision, limitations and next research directions.
   The next unused project ID is 002.
+
+## 2026-12-19 · 001 · Tree extension
+
+* The [32-theorem build](https://github.com/PolloXDDD/resolution-of-open-problems-with-ai/actions/runs/50438730952)
+  passed on GitHub. The original manifest and audit are retained.
+* Combined the private witness argument with the tree construction in
+  Theorem 5.3. The local library needs only one intersection per small
+  vertex subset, all open neighborhoods and the empty cut. Its size is
+  independent of which orientation each input chooses at each node.
+* Rebuilt the expanded 35-theorem project from a clean checkout, audited
+  dependencies, reproduced both experiments and regenerated the identical
+  eight-page PDF. The [new checkpoint](problems/001-clique-stable-set/checkpoints/2026-12-19-tree.md)
+  records the remaining structural question. The full problem stays open.

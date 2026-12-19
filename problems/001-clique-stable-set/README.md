@@ -17,7 +17,7 @@ bounds do not settle the perfect case. The question is formalized as
 * [Manuscript](paper/main.pdf), [LaTeX](paper/main.tex) and [bibliography](paper/references.bib)
 * [Literature and search limits](literature/README.md)
 * [Derivation, unsuccessful approaches and next questions](research-notes/derivation.md)
-* [Proof review](checkpoints/review.md) and [checkpoint](checkpoints/2026-12-19.md)
+* [Proof review](checkpoints/review.md) and [checkpoint](checkpoints/2026-12-19-tree.md)
 * [Experiments](experiments/README.md)
 
 ## Reproduce
