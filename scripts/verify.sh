@@ -21,6 +21,7 @@ for slug in "$@"; do
   (
     cd "$p/experiments"
     python3 run.py | diff -u results.json -
+    if [[ -f width.py ]]; then python3 width.py | diff -u width.json -; fi
     if [[ -f certificates.py ]]; then
       python3 certificates.py | diff -u ../lean/Separator/Perfection.lean -
     fi

@@ -23,3 +23,14 @@ maximal cell sets missing a member of every row and column and searches
 for two stable color classes on each. Lean checks the covering disjunction
 for all nine membership bits and the coloring conditions. The generator
 is outside the trust boundary. No native computation is imported as proof.
+
+## Width two
+
+Run `python3 width.py` and compare stdout with width.json. This second
+implementation uses adjacency matrices, explicit Python sets and
+three-by-three cross matrices instead of path enumeration. For each labelled
+graph through six vertices it tests every subset code of size at most three
+against disjoint inputs. A violation of the width-two hypothesis is detected
+by three private non-neighbors of a late clique triple in an early stable
+triple. Larger violations contain such triples. As in run.py, outside_failures
+counts orders, not hard graphs or optimal separator sizes.

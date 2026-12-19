@@ -1,0 +1,44 @@
+[
+  {
+    "n": 0,
+    "outside_failures": 0,
+    "passing": 1,
+    "tested_pairs": 1
+  },
+  {
+    "n": 1,
+    "outside_failures": 0,
+    "passing": 1,
+    "tested_pairs": 3
+  },
+  {
+    "n": 2,
+    "outside_failures": 0,
+    "passing": 2,
+    "tested_pairs": 16
+  },
+  {
+    "n": 3,
+    "outside_failures": 0,
+    "passing": 8,
+    "tested_pairs": 154
+  },
+  {
+    "n": 4,
+    "outside_failures": 0,
+    "passing": 64,
+    "tested_pairs": 2722
+  },
+  {
+    "n": 5,
+    "outside_failures": 0,
+    "passing": 1024,
+    "tested_pairs": 89666
+  },
+  {
+    "n": 6,
+    "outside_failures": 6,
+    "passing": 32762,
+    "tested_pairs": 5568762
+  }
+]

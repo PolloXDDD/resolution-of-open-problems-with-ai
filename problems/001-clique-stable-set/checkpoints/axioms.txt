@@ -22,3 +22,11 @@
 'CS.Rook.two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CS.Rook.cover' does not depend on any axioms
 'CS.Rook.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.minimal_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.decode_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.small_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.code_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.codes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.volume_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CS.width_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,3 +2,4 @@ Mathlib.Data.Finset.Max
 Mathlib.Data.Finset.Prod
 Mathlib.Data.Fintype.Card
 Mathlib.Data.Nat.Find
+Mathlib.Data.Finset.Powerset

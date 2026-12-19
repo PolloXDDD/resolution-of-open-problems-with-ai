@@ -23,3 +23,11 @@ import Separator
 #print axioms CS.Rook.two
 #print axioms CS.Rook.cover
 #print axioms CS.Rook.perfect
+#print axioms CS.minimal_hits
+#print axioms CS.decode_insert
+#print axioms CS.small_code
+#print axioms CS.code_mem
+#print axioms CS.codes_card
+#print axioms CS.width_bound
+#print axioms CS.volume_le
+#print axioms CS.width_one_iff
